@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="yujia-rpc-protocol" />
+        <module name="yujia-rpc-api" />
+        <module name="yujia-rpc-registry" />
+        <module name="yujia-rpc-transport" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="untitled" target="23" />
+      <module name="yujia-rpc-protocal" target="23" />
+    </bytecodeTargetLevel>
+  </component>
+</project>
