@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <!-- 声明继承自父 POM -->
+    <!-- !!! 关键点 1: 必须有 parent 标签，且 GAV 正确 !!! -->
     <parent>
         <groupId>rpc.yujia</groupId>
         <artifactId>rpc-yujia</artifactId>
@@ -13,13 +13,18 @@
 
     <artifactId>yujia-rpc-api</artifactId>
 
-    <!-- API 模块只需要 lombok 和 slf4j-api (日志接口) -->
     <dependencies>
+        <!--
+            !!! 关键点 2:
+            这里不需要写 <version> 和 <scope>，
+            因为它们会从父 POM 自动继承
+        !!!
+        -->
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
-            <scope>provided</scope>
         </dependency>
+
         <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-api</artifactId>

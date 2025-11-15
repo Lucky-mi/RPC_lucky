@@ -11,6 +11,7 @@
     <option name="ignoredFiles">
       <set>
         <option value="$PROJECT_DIR$/untitled/pom.xml" />
+        <option value="$PROJECT_DIR$/yujia-rpc-api1/pom.xml" />
         <option value="$PROJECT_DIR$/yujia-rpc-protocal/pom.xml" />
       </set>
     </option>

@@ -1,32 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven.4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>rpc.yujia</groupId>
     <artifactId>rpc-yujia</artifactId>
     <version>1.0-SNAPSHOT</version>
 
-    <!-- !!! 关键点 1: 必须是 pom 打包方式 !!! -->
+    <!-- 1. 必须是 pom 打包 -->
     <packaging>pom</packaging>
 
-    <!-- !!! 关键点 2: 必须列出所有子模块 !!! -->
+    <!-- 2. 干净、无重复的模块列表 -->
     <modules>
+        <module>yujia-rpc-protocol</module>
+        <module>yujia-rpc-transport</module>
+        <module>yujia-rpc-registry</module>
         <module>yujia-rpc-api</module>
-        <module>yujia-rpc-protocol</module>
-        <module>yujia-rpc-transport</module>
-        <module>yujia-rpc-registry</module>
-        <module>yujia-rpc-protocol</module>
-        <module>yujia-rpc-transport</module>
-        <module>yujia-rpc-registry</module>
-        <!-- yujia-rpc-proxy 稍后添加 -->
     </modules>
 
-    <!-- !!! 关键点 3: 统一管理版本号 !!! -->
+    <!-- 3. 统一属性 -->
     <properties>
-        <maven.compiler.source>17</maven.compiler.source>
-        <maven.compiler.target>17</maven.compiler.target>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
         <!-- 依赖版本 -->
@@ -38,7 +34,7 @@
         <logback.version>1.4.5</logback.version>
     </properties>
 
-    <!-- !!! 关键点 4: 统一管理依赖 !!! -->
+    <!-- 4. 统一依赖管理 (Kryo 和 Lombok 都在这里) -->
     <dependencyManagement>
         <dependencies>
             <!-- Netty -->
@@ -64,14 +60,14 @@
                 <artifactId>curator-recipes</artifactId>
                 <version>${curator.version}</version>
             </dependency>
-            <!-- Lombok (注意 scope 是 provided) -->
+            <!-- Lombok -->
             <dependency>
                 <groupId>org.projectlombok</groupId>
                 <artifactId>lombok</artifactId>
                 <version>${lombok.version}</version>
                 <scope>provided</scope>
             </dependency>
-            <!-- SLF4J (Lombok 和 Logback 依赖它) -->
+            <!-- SLF4J -->
             <dependency>
                 <groupId>org.slf4j</groupId>
                 <artifactId>slf4j-api</artifactId>
